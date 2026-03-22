@@ -1,0 +1,20 @@
+Feb 23 10:15:01 fw-primary-01 sshd[12345]: Failed password for admin from 185.220.101.1 port 22 ssh2
+Feb 23 10:15:02 fw-primary-01 sshd[12345]: Failed password for admin from 185.220.101.1 port 22 ssh2
+Feb 23 10:15:03 fw-primary-01 sshd[12345]: Failed password for admin from 185.220.101.1 port 22 ssh2
+Feb 23 10:15:04 fw-primary-01 sshd[12345]: Failed password for root from 185.220.101.1 port 22 ssh2
+Feb 23 10:15:05 fw-primary-01 sshd[12345]: Failed password for root from 185.220.101.1 port 22 ssh2
+Feb 23 10:16:30 ids-sensor-01 snort[8890]: [1:2001219:20] ET SCAN Potential SSH Scan OUTBOUND [Classification: Attempted Information Leak] {TCP} 10.0.4.50:44321 -> 185.220.101.1:22
+Feb 23 10:20:00 srv-web-01 apache2[4455]: SQL injection attempt detected from 45.33.32.156 - GET /api/users?id=1%27%20OR%201%3D1 HTTP/1.1
+Feb 23 10:25:15 fw-primary-01 kernel: [UFW BLOCK] IN=eth0 OUT= MAC=00:11:22:33:44:55 SRC=103.224.182.1 DST=10.0.3.100 LEN=52 PROTO=TCP SPT=4444 DPT=443 WINDOW=65535
+Feb 23 10:30:00 ws-dev-001 CrowdStrike[9901]: Malware detected: Trojan.GenericKD.46789 in C:\Users\dev\Downloads\invoice.exe - quarantined
+Feb 23 10:35:22 srv-db-01 postgres[1234]: FATAL: password authentication failed for user "sa" from 23.128.248.1
+Feb 23 10:40:10 sw-core-01 cisco-ios: %SEC-6-IPACCESSLOGP: list ACL_DENY denied tcp 103.224.182.1(4444) -> 10.0.3.100(443), 1 packet
+Feb 23 10:45:00 cloud-gw-01 aws-guardduty: UnauthorizedAccess:EC2/MaliciousIPCaller.Custom - Suspicious outbound connection to 103.224.182.1 detected
+Feb 23 10:50:33 fw-secondary-01 fortigate: type=traffic subtype=forward action=deny srcip=45.33.32.156 dstip=10.0.3.100 dstport=80 proto=6 msg="DDoS attack pattern detected"
+Feb 23 11:00:00 srv-web-01 ossec[5566]: Rule: 5712 (level 10) -> "SSHD brute force trying to get access to the system." Src IP: 185.220.101.1
+Feb 23 11:05:15 ws-hr-001 defender[7788]: Phishing email detected: From: support@bank-verify.com Subject: "Urgent: Verify Your Account" - Blocked
+Feb 23 11:10:00 srv-web-01 modsecurity[3344]: [id "942100"] [msg "SQL Injection Attack Detected via libinjection"] [data "id=1' OR 1=1"] [severity "CRITICAL"]
+Feb 23 11:15:30 fw-primary-01 suricata[2233]: [1:2024897:4] ET MALWARE Lateral Movement Detected - SMB/RDP from 10.0.4.50 to 10.0.3.101
+Feb 23 11:20:00 ids-sensor-01 zeek: notice SSL::Invalid_Server_Cert 10.0.4.51 -> 103.224.182.1:443 C2 communication suspected
+Feb 23 11:30:45 srv-db-01 postgres[5678]: WARNING: Privilege escalation attempt - user 'dev.patel' tried to execute DROP TABLE
+Feb 23 11:45:00 cloud-gw-01 aws-cloudtrail: eventName=ConsoleLogin sourceIP=23.128.248.1 userAgent=Mozilla errorCode=Unauthorized msg="Unauthorized VPN access attempt"

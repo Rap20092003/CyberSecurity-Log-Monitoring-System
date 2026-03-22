@@ -1,0 +1,11 @@
+timestamp,source_ip,dest_ip,dest_port,protocol,event_type,action,outcome,threat_category,severity,risk_score,username,bytes_in,bytes_out,message
+2026-02-23 09:00:00,192.168.1.100,10.0.3.100,443,HTTPS,log,allowed,success,Normal,Info,5,analyst.taylor,4096,2048,Normal HTTPS traffic to web server
+2026-02-23 09:15:00,192.168.1.101,10.0.7.1,53,UDP,log,allowed,success,Normal,Info,3,dev.patel,128,512,DNS query - google.com
+2026-02-23 09:30:00,185.220.101.1,10.0.1.1,22,TCP,alert,blocked,failure,Intrusion,High,75,root,1024,256,Brute force SSH attempt from known Tor exit node
+2026-02-23 09:45:00,45.33.32.156,10.0.3.100,80,HTTP,alert,detected,failure,Intrusion,Critical,85,anonymous,2048,512,SQL injection payload detected in GET parameter
+2026-02-23 10:00:00,10.0.4.50,103.224.182.1,4444,TCP,alert,blocked,failure,Malware,Critical,92,dev.patel,16384,8192,Outbound C2 connection attempt blocked
+2026-02-23 10:15:00,103.224.182.1,10.0.3.100,443,HTTPS,alert,blocked,failure,DDoS,Critical,90,,500000,25000,DDoS volumetric attack - 10000 packets/sec
+2026-02-23 10:30:00,10.0.4.51,10.0.3.101,3389,TCP,alert,detected,success,Intrusion,High,70,dev.kim,8192,4096,Lateral movement via RDP between workstations
+2026-02-23 10:45:00,10.0.4.52,10.0.6.1,25,SMTP,alert,blocked,success,Phishing,High,80,hr.williams,32768,1024,Phishing email with malicious attachment blocked
+2026-02-23 11:00:00,10.0.3.101,10.0.3.101,5432,TCP,alert,blocked,failure,Intrusion,High,78,dev.patel,256,128,Privilege escalation attempt on database
+2026-02-23 11:15:00,10.0.4.50,10.0.4.50,0,local,alert,quarantined,success,Malware,Critical,95,dev.patel,0,0,Ransomware binary detected and quarantined

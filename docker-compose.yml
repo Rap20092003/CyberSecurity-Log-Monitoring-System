@@ -1,0 +1,128 @@
+# ============================================================
+# Cybersecurity Log Monitoring System — Docker Compose
+# ============================================================
+# Core:     docker-compose up -d               (postgres + dashboard)
+# Full:     docker-compose --profile spark --profile kafka up -d
+# Spark:    docker-compose --profile spark up -d
+# Kafka:    docker-compose --profile kafka up -d
+
+services:
+  # ── PostgreSQL Data Warehouse ──────────────────────────────
+  postgres:
+    image: postgres:16-alpine
+    container_name: secops-postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-security_logs}
+      POSTGRES_USER: ${POSTGRES_USER:-secops}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-changeme_secops_2026}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./data_warehouse/star_schema.sql:/docker-entrypoint-initdb.d/01-star_schema.sql
+      - ./data_warehouse/snowflake_schema.sql:/docker-entrypoint-initdb.d/02-snowflake_schema.sql
+      - ./data_warehouse/seed_data.sql:/docker-entrypoint-initdb.d/03-seed_data.sql
+      - ./sql/indexing_strategy.sql:/docker-entrypoint-initdb.d/04-indexes.sql
+      - ./sql/materialized_views.sql:/docker-entrypoint-initdb.d/05-mat_views.sql
+      - ./security/rbac.sql:/docker-entrypoint-initdb.d/06-rbac.sql
+      - ./security/data_masking.sql:/docker-entrypoint-initdb.d/07-masking.sql
+      - ./security/row_level_security.sql:/docker-entrypoint-initdb.d/08-rls.sql
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-secops}" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - secops-network
+
+  # ── Streamlit Dashboard ────────────────────────────────────
+  dashboard:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.dashboard
+    container_name: secops-dashboard
+    ports:
+      - "8501:8501"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      - POSTGRES_HOST=postgres
+      - POSTGRES_PORT=5432
+      - POSTGRES_DB=${POSTGRES_DB:-security_logs}
+      - POSTGRES_USER=${POSTGRES_USER:-secops}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-changeme_secops_2026}
+    volumes:
+      - ./dashboard:/app/dashboard
+      - ./.streamlit:/app/.streamlit
+    networks:
+      - secops-network
+
+  # ── Apache Kafka (Streaming) ── profile: kafka ─────────────
+  zookeeper:
+    image: confluentinc/cp-zookeeper:7.6.0
+    container_name: secops-zookeeper
+    profiles: [ "kafka" ]
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+      ZOOKEEPER_TICK_TIME: 2000
+    networks:
+      - secops-network
+
+  kafka:
+    image: confluentinc/cp-kafka:7.6.0
+    container_name: secops-kafka
+    profiles: [ "kafka" ]
+    depends_on:
+      - zookeeper
+    ports:
+      - "9092:9092"
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:29092,PLAINTEXT_HOST://localhost:9092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "true"
+    networks:
+      - secops-network
+
+  # ── Apache Spark (Processing) ── profile: spark ────────────
+  spark-master:
+    image: apache/spark:3.5.4
+    container_name: secops-spark-master
+    profiles: [ "spark" ]
+    command: /opt/spark/sbin/start-master.sh
+    ports:
+      - "8080:8080"
+      - "7077:7077"
+    environment:
+      - SPARK_MASTER_HOST=spark-master
+    volumes:
+      - ./spark:/opt/spark-app
+      - ./etl:/opt/spark-app/etl
+      - ./sample_data:/opt/spark-app/data
+    networks:
+      - secops-network
+
+  spark-worker:
+    image: apache/spark:3.5.4
+    container_name: secops-spark-worker
+    profiles: [ "spark" ]
+    command: /opt/spark/sbin/start-worker.sh spark://spark-master:7077
+    depends_on:
+      - spark-master
+    environment:
+      - SPARK_WORKER_MEMORY=2G
+      - SPARK_WORKER_CORES=2
+    networks:
+      - secops-network
+
+volumes:
+  postgres_data:
+    driver: local
+
+networks:
+  secops-network:
+    driver: bridge

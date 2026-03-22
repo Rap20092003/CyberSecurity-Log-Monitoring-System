@@ -1,0 +1,978 @@
+% ============================================================
+% Cybersecurity Log Monitoring System — Project Report
+% Professional LaTeX Report with Premium Design
+% ============================================================
+\documentclass[12pt, a4paper]{article}
+
+% ── Core packages ──────────────────────────────────────────
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tcolorbox}
+\usepackage{listings}
+\usepackage{multicol}
+\usepackage{tikz}
+\usepackage{fontawesome5}
+\usepackage{ragged2e}
+\usepackage{parskip}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{setspace}
+\usepackage{pifont}
+\usepackage{microtype}
+
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, calc, shadows}
+
+% ── Color palette (cybersecurity theme) ────────────────────
+\definecolor{primaryBlue}{HTML}{0A1628}
+\definecolor{accentCyan}{HTML}{00D4FF}
+\definecolor{accentBlue}{HTML}{4A9EFF}
+\definecolor{accentPurple}{HTML}{8B5CF6}
+\definecolor{accentGreen}{HTML}{00E676}
+\definecolor{accentRed}{HTML}{FF4444}
+\definecolor{accentOrange}{HTML}{FF8C00}
+\definecolor{accentGold}{HTML}{FFD700}
+\definecolor{sectionBg}{HTML}{0F2035}
+\definecolor{cardBg}{HTML}{162640}
+\definecolor{textLight}{HTML}{E8E8E8}
+\definecolor{codeBg}{HTML}{1A1A2E}
+\definecolor{codeFrame}{HTML}{2D2D5E}
+\definecolor{tableHead}{HTML}{1B3A5C}
+\definecolor{tableAlt}{HTML}{F0F4FA}
+\definecolor{tagGreen}{HTML}{D4EDDA}
+\definecolor{tagRed}{HTML}{F8D7DA}
+\definecolor{tagYellow}{HTML}{FFF3CD}
+\definecolor{softGray}{HTML}{F8F9FA}
+
+% ── Hyperref config ───────────────────────────────────────
+\hypersetup{
+    colorlinks=true,
+    linkcolor=accentBlue,
+    urlcolor=accentCyan,
+    citecolor=accentPurple,
+    pdfauthor={SecOps Engineering Team},
+    pdftitle={Cybersecurity Log Monitoring System - Project Report},
+    pdfsubject={Data Engineering \& Security Analytics},
+}
+
+% ── Header / Footer ──────────────────────────────────────
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{gray}\textsc{Cybersecurity Log Monitoring System}}
+\fancyhead[R]{\small\color{gray}\textsc{Project Report}}
+\fancyfoot[C]{\small\color{gray}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.2pt}
+
+% ── Section styling ───────────────────────────────────────
+\titleformat{\section}
+  {\huge\bfseries\color{primaryBlue}}
+  {\thesection}{1em}{}[\vspace{2pt}\titlerule]
+
+\titleformat{\subsection}
+  {\Large\bfseries\color{accentBlue!80!black}}
+  {\thesubsection}{0.8em}{}
+
+\titleformat{\subsubsection}
+  {\large\bfseries\color{accentPurple!80!black}}
+  {\thesubsubsection}{0.6em}{}
+
+% ── tcolorbox styles ─────────────────────────────────────
+\tcbuselibrary{skins, breakable}
+
+\newtcolorbox{infobox}[1][]{
+  enhanced, breakable,
+  colback=accentCyan!5, colframe=accentCyan!60!black,
+  fonttitle=\bfseries, title={#1},
+  arc=3mm, boxrule=0.8pt,
+  left=8pt, right=8pt, top=6pt, bottom=6pt,
+  drop shadow southeast={opacity=0.15},
+}
+
+\newtcolorbox{keybox}[1][]{
+  enhanced, breakable,
+  colback=accentPurple!5, colframe=accentPurple!60!black,
+  fonttitle=\bfseries, title={#1},
+  arc=3mm, boxrule=0.8pt,
+  left=8pt, right=8pt, top=6pt, bottom=6pt,
+  drop shadow southeast={opacity=0.15},
+}
+
+\newtcolorbox{warnbox}[1][]{
+  enhanced, breakable,
+  colback=accentOrange!5, colframe=accentOrange!70!black,
+  fonttitle=\bfseries, title={#1},
+  arc=3mm, boxrule=0.8pt,
+  left=8pt, right=8pt, top=6pt, bottom=6pt,
+}
+
+\newtcolorbox{statusbox}[1][]{
+  enhanced, breakable,
+  colback=accentGreen!5, colframe=accentGreen!60!black,
+  fonttitle=\bfseries, title={#1},
+  arc=3mm, boxrule=0.8pt,
+  left=8pt, right=8pt, top=6pt, bottom=6pt,
+}
+
+% ── Code listing style ────────────────────────────────────
+\lstdefinestyle{cyberstyle}{
+  backgroundcolor=\color{codeBg!10},
+  commentstyle=\color{accentGreen!70!black}\itshape,
+  keywordstyle=\color{accentCyan!80!black}\bfseries,
+  stringstyle=\color{accentOrange},
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  frame=single,
+  rulecolor=\color{codeFrame!30},
+  framesep=6pt,
+  xleftmargin=8pt,
+  xrightmargin=8pt,
+  tabsize=2,
+  showstringspaces=false,
+  captionpos=b,
+}
+\lstset{style=cyberstyle}
+
+% ── Custom commands ───────────────────────────────────────
+\newcommand{\tagbox}[2]{%
+  \colorbox{#1}{\small\strut\,#2\,}%
+}
+\newcommand{\checmark}{\textcolor{accentGreen}{\ding{51}}}
+\newcommand{\crossmark}{\textcolor{accentRed}{\ding{55}}}
+\newcommand{\pausemark}{\textcolor{accentOrange}{\ding{72}}}
+\newcommand{\tech}[1]{\texttt{\textcolor{accentBlue!80!black}{#1}}}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+
+% ============================================================
+% DOCUMENT START
+% ============================================================
+\begin{document}
+\sloppy
+
+% ── TITLE PAGE ────────────────────────────────────────────
+\begin{titlepage}
+\begin{tikzpicture}[remember picture, overlay]
+  % Background gradient
+  \fill[primaryBlue] (current page.south west) rectangle (current page.north east);
+
+  % Decorative grid
+  \foreach \x in {0,1,...,20}{
+    \draw[white, opacity=0.03] (\x,-30) -- (\x,30);
+  }
+  \foreach \y in {-15,-14,...,15}{
+    \draw[white, opacity=0.03] (-5,\y) -- (25,\y);
+  }
+
+  % Accent glow
+  \fill[accentCyan, opacity=0.08] (current page.north west) circle (8cm);
+  \fill[accentPurple, opacity=0.06] (current page.south east) circle (10cm);
+
+  % Top accent bar
+  \fill[accentCyan] ([yshift=-1cm]current page.north west) rectangle ([yshift=-1.15cm]current page.north east);
+
+  % Shield icon area
+  \node[anchor=center] at ([yshift=-5.5cm]current page.north) {
+    \begin{tikzpicture}
+      \node[draw=accentCyan, line width=2pt, rounded corners=8pt,
+            minimum width=3cm, minimum height=3.5cm, fill=accentCyan!10] (shield) {};
+      \node[anchor=center, font=\fontsize{40}{48}\selectfont] at (shield.center) {\color{accentCyan}\faShieldAlt};
+    \end{tikzpicture}
+  };
+
+  % Title
+  \node[anchor=center, text width=14cm, align=center] at ([yshift=-10.5cm]current page.north) {
+    {\fontsize{30}{36}\selectfont\bfseries\color{white}Cybersecurity Log\\[0.3cm] Monitoring System}
+  };
+
+  % Subtitle
+  \node[anchor=center, text width=14cm, align=center] at ([yshift=-13.5cm]current page.north) {
+    {\fontsize{16}{20}\selectfont\color{accentCyan}Project Report}
+  };
+
+  % Thin separator
+  \draw[accentCyan, line width=0.5pt] ([yshift=-14.5cm, xshift=-4cm]current page.north) --
+    ([yshift=-14.5cm, xshift=4cm]current page.north);
+
+  % Metadata
+  \node[anchor=center, text width=12cm, align=center] at ([yshift=-16.5cm]current page.north) {
+    {\large\color{white!80}
+    \begin{tabular}{r@{\hspace{12pt}}l}
+      \color{accentCyan}\faCalendar & \color{white} February 25, 2026 \\[6pt]
+      \color{accentCyan}\faUser & \color{white} SecOps Engineering Team \\[6pt]
+      \color{accentCyan}\faCodeBranch & \color{white} Version 2.0 \\
+    \end{tabular}
+    }
+  };
+
+  % Tech stack badges at bottom
+  \node[anchor=center] at ([yshift=3.5cm]current page.south) {
+    \footnotesize\color{white!60}
+    \tagbox{accentCyan!20}{\color{accentCyan}PostgreSQL} \hspace{2pt}
+    \tagbox{accentPurple!20}{\color{accentPurple}Apache Spark} \hspace{2pt}
+    \tagbox{accentGreen!20}{\color{accentGreen}Python ETL} \hspace{2pt}
+    \tagbox{accentOrange!20}{\color{accentOrange}Kafka} \hspace{2pt}
+    \tagbox{accentBlue!20}{\color{accentBlue}Streamlit}
+  };
+
+  % Bottom bar
+  \fill[accentCyan] (current page.south west) rectangle ([yshift=0.15cm]current page.south east);
+\end{tikzpicture}
+\end{titlepage}
+
+% ── TABLE OF CONTENTS ─────────────────────────────────────
+\newpage
+\tableofcontents
+\newpage
+
+% ============================================================
+\section{Executive Summary}
+% ============================================================
+
+This project delivers a comprehensive \textbf{end-to-end Cybersecurity Log Monitoring System} that ingests, processes, stores, secures, and visualizes security event data from enterprise infrastructure. The system demonstrates a production-grade data pipeline architecture spanning six operational layers.
+
+\begin{infobox}[\faLayerGroup\hspace{6pt}Technology Stack Overview]
+\begin{tabularx}{\textwidth}{@{}l l X@{}}
+\toprule
+\textbf{Layer} & \textbf{Technologies} & \textbf{Purpose} \\
+\midrule
+\faDatabase\hspace{4pt} Ingestion & Apache Kafka, Syslog & Real-time multi-format log collection \\
+\faCogs\hspace{4pt} Processing & Python ETL, Apache Spark & Batch analytics + stream processing \\
+\faServer\hspace{4pt} Storage & PostgreSQL, Snowflake & Star/snowflake schema data warehouse \\
+\faLock\hspace{4pt} Security & RBAC, Masking, RLS & Multi-role data access governance \\
+\faChartBar\hspace{4pt} Analytics & Streamlit, Plotly & Interactive 3-page security dashboard \\
+\faDocker\hspace{4pt} Orchestration & Docker Compose, Airflow & Container management + scheduling \\
+\bottomrule
+\end{tabularx}
+\end{infobox}
+
+\begin{keybox}[\faBullseye\hspace{6pt}Key Metrics]
+\begin{multicols}{2}
+\begin{itemize}[leftmargin=*, nosep]
+  \item \textbf{48 source files} across 13 directories
+  \item \textbf{4 log formats} supported (Syslog, JSON, CSV, XML)
+  \item \textbf{15 threat categories} with MITRE ATT\&CK mapping
+  \item \textbf{3 anomaly detection} algorithms (Z-Score, K-Means, Spike)
+  \item \textbf{5-role RBAC} hierarchy with RLS and masking
+  \item \textbf{1,000 seed events} for realistic demonstration
+  \item \textbf{16 database indexes} (B-Tree, GIN, partial, covering)
+  \item \textbf{4 materialized views} for pre-aggregated KPIs
+\end{itemize}
+\end{multicols}
+\end{keybox}
+
+% ============================================================
+\section{System Architecture}
+% ============================================================
+
+\subsection{High-Level Architecture}
+
+The system follows a layered architecture pattern where data flows through six distinct stages, from raw log ingestion to executive-level analytics dashboards.
+
+\begin{center}
+\begin{tikzpicture}[
+  node distance=0.6cm,
+  every node/.style={font=\small},
+  block/.style={rectangle, rounded corners=6pt, minimum width=3cm, minimum height=1cm,
+                text centered, draw, line width=0.8pt, drop shadow={opacity=0.15}},
+  arrow/.style={-{Stealth[length=6pt]}, line width=1pt},
+]
+  % Nodes
+  \node[block, fill=accentCyan!15, draw=accentCyan!60] (sources) {\faNetworkWired\hspace{4pt}\textbf{Log Sources}};
+  \node[block, fill=accentPurple!15, draw=accentPurple!60, right=of sources] (ingest) {\faExchangeAlt\hspace{4pt}\textbf{Ingestion}};
+  \node[block, fill=accentBlue!15, draw=accentBlue!60, right=of ingest] (process) {\faBolt\hspace{4pt}\textbf{Processing}};
+  \node[block, fill=accentGreen!15, draw=accentGreen!60, right=of process] (storage) {\faDatabase\hspace{4pt}\textbf{Storage}};
+  \node[block, fill=accentRed!15, draw=accentRed!60, right=of storage] (security) {\faShieldAlt\hspace{4pt}\textbf{Security}};
+  \node[block, fill=accentGold!15, draw=accentGold!60, right=of security] (analytics) {\faChartLine\hspace{4pt}\textbf{Analytics}};
+
+  % Arrows
+  \draw[arrow, accentCyan!60] (sources) -- (ingest);
+  \draw[arrow, accentPurple!60] (ingest) -- (process);
+  \draw[arrow, accentBlue!60] (process) -- (storage);
+  \draw[arrow, accentGreen!60] (storage) -- (security);
+  \draw[arrow, accentRed!60] (security) -- (analytics);
+
+  % Labels below
+  \node[below=0.3cm of sources, font=\tiny, text width=2.5cm, align=center, color=gray]
+    {Firewall, IDS/IPS\\Endpoints, Cloud};
+  \node[below=0.3cm of ingest, font=\tiny, text width=2.5cm, align=center, color=gray]
+    {Apache Kafka\\Syslog RFC 3164/5424};
+  \node[below=0.3cm of process, font=\tiny, text width=2.5cm, align=center, color=gray]
+    {Python ETL\\Apache Spark};
+  \node[below=0.3cm of storage, font=\tiny, text width=2.5cm, align=center, color=gray]
+    {PostgreSQL\\Snowflake};
+  \node[below=0.3cm of security, font=\tiny, text width=2.5cm, align=center, color=gray]
+    {RBAC, Masking\\Row-Level Security};
+  \node[below=0.3cm of analytics, font=\tiny, text width=2.5cm, align=center, color=gray]
+    {Streamlit\\Plotly Charts};
+\end{tikzpicture}
+\end{center}
+
+\subsection{Data Flow}
+
+\begin{center}
+\begin{tikzpicture}[
+  node distance=0.4cm and 0.3cm,
+  every node/.style={font=\small},
+  step/.style={rectangle, rounded corners=4pt, minimum width=2.2cm, minimum height=0.8cm,
+               text centered, draw, line width=0.6pt, font=\footnotesize},
+  arrow/.style={-{Stealth[length=5pt]}, line width=0.8pt, gray},
+]
+  \node[step, fill=accentPurple!12, draw=accentPurple!50] (raw) {Raw Logs};
+  \node[step, fill=accentCyan!12, draw=accentCyan!50, right=of raw] (extract) {Extract};
+  \node[step, fill=accentBlue!12, draw=accentBlue!50, right=of extract] (transform) {Transform};
+  \node[step, fill=accentGreen!12, draw=accentGreen!50, right=of transform] (load) {Load};
+  \node[step, fill=accentOrange!12, draw=accentOrange!50, right=of load] (agg) {Aggregate};
+  \node[step, fill=accentGold!12, draw=accentGold!50, right=of agg] (viz) {Visualize};
+
+  \draw[arrow] (raw) -- (extract);
+  \draw[arrow] (extract) -- (transform);
+  \draw[arrow] (transform) -- (load);
+  \draw[arrow] (load) -- (agg);
+  \draw[arrow] (agg) -- (viz);
+
+  \node[below=0.15cm of raw, font=\tiny, color=gray] {Syslog, JSON, CSV, XML};
+  \node[below=0.15cm of extract, font=\tiny, color=gray] {Multi-format parser};
+  \node[below=0.15cm of transform, font=\tiny, color=gray] {Classify, enrich, dedup};
+  \node[below=0.15cm of load, font=\tiny, color=gray] {Star schema};
+  \node[below=0.15cm of agg, font=\tiny, color=gray] {Materialized views};
+  \node[below=0.15cm of viz, font=\tiny, color=gray] {Streamlit + Plotly};
+\end{tikzpicture}
+\end{center}
+
+
+% ============================================================
+\section{Project Structure}
+% ============================================================
+
+The project contains \textbf{48 files} organized across \textbf{13 directories}:
+
+\begin{infobox}[\faFolderOpen\hspace{6pt}Directory Layout]
+\begin{lstlisting}[language={}, basicstyle=\ttfamily\scriptsize, frame=none, backgroundcolor=\color{white}]
+Cybersecurity Log Monitoring System/
++-- data_warehouse/        Star/snowflake schemas + seed data
++-- sql/                   CTEs, window functions, indexes, MVs, partitioning
++-- etl/                   Python ETL pipeline (extract, transform, load)
++-- spark/                 Batch processing, streaming, anomaly detection
++-- snowflake/             DDL, optimization, semi-structured, time travel
++-- security/              RBAC, data masking, RLS, governance
++-- dashboard/             3-page Streamlit application
++-- performance/           Query optimization + benchmarks
++-- docker/                Dockerfiles (dashboard, spark)
++-- dags/                  Airflow DAG (15-min schedule)
++-- docs/                  Architecture diagrams + presentations
++-- sample_data/           Test logs (syslog, JSON, CSV)
++-- docker-compose.yml     Multi-service orchestration
+\end{lstlisting}
+\end{infobox}
+
+
+% ============================================================
+\section{Data Warehouse Design}
+% ============================================================
+
+\subsection{Star Schema}
+
+The central \tech{fact\_security\_events} table connects to \textbf{6 dimension tables} via foreign keys, following the Kimball dimensional modeling methodology.
+
+\begin{table}[H]
+\centering
+\caption{Star Schema Tables}
+\begin{tabularx}{\textwidth}{@{}l c X@{}}
+\toprule
+\textbf{Table} & \textbf{Columns} & \textbf{Purpose} \\
+\midrule
+\rowcolor{softGray}
+\tech{fact\_security\_events} & 20 & Event metrics, JSONB payload, risk scores \\
+\tech{dim\_time} & 13 & Date hierarchy, shifts, business hours \\
+\rowcolor{softGray}
+\tech{dim\_source} & 13 & Log source systems (IP, OS, vendor, location) \\
+\tech{dim\_threat} & 11 & MITRE ATT\&CK mapping, CVE references \\
+\rowcolor{softGray}
+\tech{dim\_severity} & 8 & SLA targets, escalation rules \\
+\tech{dim\_user} & 10 & User identity, privilege levels \\
+\rowcolor{softGray}
+\tech{dim\_destination} & 10 & Network targets, geo-coordinates \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Seed Data}
+
+\begin{itemize}[leftmargin=*]
+  \item \textbf{1,000 realistic security events} with diverse threat categories
+  \item \textbf{721 time dimension records} covering a 30-day window
+  \item \textbf{15 threat types} mapped to MITRE tactics and techniques
+  \item \textbf{5 severity levels} with defined SLA response/resolution times
+\end{itemize}
+
+\subsection{Snowflake Schema}
+
+A normalized variant splitting \tech{dim\_source} into \tech{dim\_source}, \tech{dim\_os\_details}, \tech{dim\_vendor}, and \tech{dim\_department}---demonstrating both schema design approaches for comparison.
+
+
+% ============================================================
+\section{Advanced SQL Techniques}
+% ============================================================
+
+\subsection{Common Table Expressions}
+
+Four advanced CTE queries demonstrate sophisticated analytical patterns:
+
+\begin{table}[H]
+\centering
+\caption{CTE Query Catalog}
+\begin{tabularx}{\textwidth}{@{}l l X@{}}
+\toprule
+\textbf{Query} & \textbf{Technique} & \textbf{Purpose} \\
+\midrule
+\rowcolor{softGray}
+Lateral movement chain & \tech{WITH RECURSIVE} & Traces attacker paths across hosts (up to 10 hops) \\
+Multi-vector correlation & Multi-level CTE & Identifies coordinated attacks from multiple sources \\
+\rowcolor{softGray}
+Deduplication & \tech{ROW\_NUMBER()} & Removes duplicate events within 1-minute windows \\
+Top-N threats & Running totals & Ranks threats per category with cumulative counts \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Window Functions}
+
+Five window function queries for anomaly detection and trend analysis:
+
+\begin{table}[H]
+\centering
+\caption{Window Function Queries}
+\begin{tabularx}{\textwidth}{@{}l l X@{}}
+\toprule
+\textbf{Query} & \textbf{Functions} & \textbf{Detection Target} \\
+\midrule
+\rowcolor{softGray}
+Rapid-fire login & \tech{LAG}, \tech{LEAD}, range frames & Brute-force attacks ($<$ 5s between attempts) \\
+Most attacked hosts & \tech{DENSE\_RANK} & Top-N targets by severity tier \\
+\rowcolor{softGray}
+7-day rolling severity & \tech{AVG OVER (ROWS)} & Gradual escalation detection \\
+Cumulative tracking & \tech{SUM OVER}, \tech{NTILE} & Threat accumulation patterns \\
+\rowcolor{softGray}
+Session gap analysis & \tech{LAG} + Z-Score & Unusual silence periods (evasion) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Indexing Strategy}
+
+A total of \textbf{16 indexes} optimize query patterns across the warehouse:
+
+\begin{multicols}{2}
+\begin{itemize}[leftmargin=*, nosep]
+  \item \textbf{7 B-Tree} --- timestamp, composite, covering
+  \item \textbf{3 GIN} --- JSONB payload, protocol, geo
+  \item \textbf{3 Partial} --- high severity, active alerts, failed auth
+  \item \textbf{1 Covering} --- dashboard KPI queries
+  \item \textbf{2 Dimension} --- IP, MITRE technique lookups
+\end{itemize}
+\end{multicols}
+
+\subsection{Materialized Views}
+
+\begin{table}[H]
+\centering
+\caption{Pre-Aggregated Materialized Views}
+\begin{tabularx}{\textwidth}{@{}l l X@{}}
+\toprule
+\textbf{View} & \textbf{Aggregation} & \textbf{Use Case} \\
+\midrule
+\rowcolor{softGray}
+\tech{mv\_hourly\_event\_summary} & Per-hour, by severity & Dashboard time-series chart \\
+\tech{mv\_daily\_threat\_summary} & Per-day, by threat & Threat analytics page \\
+\rowcolor{softGray}
+\tech{mv\_source\_risk\_profile} & Per-source, risk scoring & Top attackers widget \\
+\tech{mv\_severity\_sla\_compliance} & Per-severity, SLA & Executive summary \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Table Partitioning}
+
+Range partitioning of \tech{fact\_security\_events} by month with automatic child table creation and per-partition indexes for optimized time-range queries.
+
+% ============================================================
+\section{Python ETL Pipeline}
+% ============================================================
+
+\subsection{Extract Layer}
+
+Supports \textbf{4 log formats} with automatic format detection by file extension:
+
+\begin{table}[H]
+\centering
+\caption{Supported Log Formats}
+\begin{tabularx}{\textwidth}{@{}l l X@{}}
+\toprule
+\textbf{Format} & \textbf{Parser} & \textbf{Key Features} \\
+\midrule
+\rowcolor{softGray}
+Syslog (RFC 3164/5424) & Regex-based & Dual-pattern fallback, priority extraction \\
+JSON & \tech{json.loads} & JSON-lines + JSON array support \\
+\rowcolor{softGray}
+CSV & \tech{csv.DictReader} & Header-aware column mapping \\
+Windows Event XML & \tech{ElementTree} & Namespace-aware, EventData extraction \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Transform Layer}
+
+\begin{keybox}[\faCrosshairs\hspace{6pt}15 Threat Keyword Classifiers]
+The transform layer identifies threats by matching log messages against 15 keyword patterns including:
+\textit{brute force, malware, SQL injection, ransomware, phishing, DDoS, data exfiltration, port scan, privilege escalation, C2 communication, PowerShell execution, unauthorized access, firewall rule changes, credential access,} and \textit{suspicious file download}.
+
+Each match returns a threat category, threat name, and base risk score (0--100).
+\end{keybox}
+
+Additional transform capabilities:
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Risk score calculation} (0--100) with 5-tier severity mapping
+  \item \textbf{IP extraction} via regex for source/destination parsing
+  \item \textbf{Timestamp normalization} across 6 date/time formats
+  \item \textbf{Deduplication} using SHA-256 hash keys on core fields
+  \item \textbf{Enrichment stubs} for GeoIP (MaxMind) and threat intel (STIX/TAXII)
+\end{itemize}
+
+\subsection{Load Layer}
+
+\begin{itemize}[leftmargin=*]
+  \item \textbf{SQLAlchemy} bulk insert with configurable batch sizing (default: 1,000 rows)
+  \item Dimension table \textbf{upsert} with conflict handling (\tech{ON CONFLICT})
+  \item Fact table bulk loading with automatic time dimension resolution
+\end{itemize}
+
+
+% ============================================================
+\section{Apache Spark Processing}
+% ============================================================
+
+\subsection{Batch Processing}
+
+Six analytical pipelines read from the PostgreSQL warehouse via JDBC:
+
+\begin{table}[H]
+\centering
+\caption{Spark Batch Analyses}
+\begin{tabularx}{\textwidth}{@{}l l X@{}}
+\toprule
+\textbf{Analysis} & \textbf{Technique} & \textbf{Output} \\
+\midrule
+\rowcolor{softGray}
+Threat aggregation & \tech{groupBy} + multi-agg & Category-level risk metrics \\
+MITRE ATT\&CK distribution & \tech{countDistinct} & Tactic heatmap data \\
+\rowcolor{softGray}
+Top 20 attackers & Multi-join + severity filter & Attacker profile table \\
+Hourly event trends & \tech{date\_trunc} time-series & Trend line data \\
+\rowcolor{softGray}
+User risk scoring & Weighted composite & $0.4 \times \text{avg} + 0.3 \times \text{max} + 0.3 \times \text{threats}$ \\
+Results persistence & \tech{write.jdbc} & \tech{spark\_threat\_aggregation} table \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Structured Streaming}
+
+\begin{infobox}[\faBroadcastTower\hspace{6pt}Real-Time Pipeline]
+\begin{itemize}[leftmargin=*, nosep]
+  \item \textbf{Kafka consumer} $\rightarrow$ JSON parse $\rightarrow$ severity enrichment $\rightarrow$ windowed aggregation
+  \item \textbf{5-minute sliding windows} with 1-minute slide, 10-minute watermark
+  \item \textbf{3 output sinks}: console monitor, Kafka alerts topic, PostgreSQL warehouse
+  \item \textbf{Critical alert detection}: auto-routes events with risk\_score $\geq$ 85 to alerts topic
+\end{itemize}
+\end{infobox}
+
+\subsection{Anomaly Detection}
+
+Three statistical methods implemented using PySpark and MLlib:
+
+\begin{table}[H]
+\centering
+\caption{Anomaly Detection Methods}
+\begin{tabularx}{\textwidth}{@{}l l l X@{}}
+\toprule
+\textbf{Method} & \textbf{Algorithm} & \textbf{Threshold} & \textbf{Description} \\
+\midrule
+\rowcolor{softGray}
+Z-Score & Statistical & $> 3\sigma$ & Per-source hourly event count deviation \\
+K-Means & MLlib Pipeline & Smallest cluster & VectorAssembler $\rightarrow$ StandardScaler $\rightarrow$ KMeans ($k$=3) \\
+\rowcolor{softGray}
+Spike & Rolling window & $>$ 2$\times$ rolling avg + 2$\sigma$ & 12-interval lookback, 15-min buckets \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+% ============================================================
+\section{Snowflake Features}
+% ============================================================
+
+\begin{table}[H]
+\centering
+\caption{Snowflake-Specific Implementations}
+\begin{tabularx}{\textwidth}{@{}l X@{}}
+\toprule
+\textbf{Feature} & \textbf{Implementation} \\
+\midrule
+\rowcolor{softGray}
+VARIANT columns & \tech{parsed\_payload VARIANT} for semi-structured log data \\
+FLATTEN + LATERAL & Extract nested array elements from JSON payloads \\
+\rowcolor{softGray}
+Clustering keys & \tech{(event\_timestamp, severity\_id)} for query co-location \\
+Search optimization & Point lookup and substring search acceleration \\
+\rowcolor{softGray}
+Time travel & \tech{AT (TIMESTAMP => ...)} for point-in-time queries \\
+UNDROP & Table recovery within retention window \\
+\rowcolor{softGray}
+Change tracking & \tech{CHANGES(INFORMATION => DEFAULT)} for CDC pipelines \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+% ============================================================
+\section{Security Implementation}
+% ============================================================
+
+\subsection{Role-Based Access Control}
+
+A \textbf{5-role hierarchy} enforces the principle of least privilege:
+
+\begin{center}
+\begin{tikzpicture}[
+  role/.style={rectangle, rounded corners=4pt, minimum width=2.8cm, minimum height=0.7cm,
+               text centered, draw, line width=0.6pt, font=\small\bfseries},
+  arrow/.style={-{Stealth[length=5pt]}, line width=0.7pt, gray},
+]
+  \node[role, fill=accentRed!15, draw=accentRed!60] (admin) {security\_admin};
+  \node[role, fill=accentOrange!15, draw=accentOrange!60, below left=0.7cm and -0.3cm of admin] (analyst) {soc\_analyst};
+  \node[role, fill=accentGold!15, draw=accentGold!60, below=0.7cm of analyst] (viewer) {soc\_viewer};
+  \node[role, fill=accentBlue!15, draw=accentBlue!60, below right=0.7cm and -0.3cm of admin] (etl) {etl\_service};
+  \node[role, fill=accentGreen!15, draw=accentGreen!60, right=0.5cm of etl] (auditor) {auditor};
+
+  \draw[arrow] (admin) -- (analyst);
+  \draw[arrow] (admin) -- (etl);
+  \draw[arrow] (admin) -- (auditor);
+  \draw[arrow] (analyst) -- (viewer);
+\end{tikzpicture}
+\end{center}
+
+\begin{table}[H]
+\centering
+\caption{RBAC Permission Matrix}
+\begin{tabularx}{\textwidth}{@{}l l l X@{}}
+\toprule
+\textbf{Role} & \textbf{Fact Table} & \textbf{Dimensions} & \textbf{Special Privileges} \\
+\midrule
+\rowcolor{softGray}
+\tech{security\_admin} & Full CRUD & Full CRUD & All tables, schema changes \\
+\tech{soc\_analyst} & SELECT + UPDATE & SELECT & 90-day window, severity $\geq$ Medium \\
+\rowcolor{softGray}
+\tech{soc\_viewer} & SELECT (masked) & SELECT (masked) & High/Critical only, 30-day \\
+\tech{etl\_service} & Full CRUD & Full CRUD & Pipeline operations only \\
+\rowcolor{softGray}
+\tech{auditor} & SELECT & SELECT & Full read access, audit log \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Dynamic Data Masking}
+
+Four masking functions protect sensitive data based on user role:
+
+\begin{table}[H]
+\centering
+\caption{Data Masking Functions}
+\begin{tabularx}{\textwidth}{@{}l l l@{}}
+\toprule
+\textbf{Function} & \textbf{Input} & \textbf{Output} \\
+\midrule
+\rowcolor{softGray}
+\tech{mask\_ip\_address()} & \texttt{192.168.1.100} & \texttt{192.168.xxx.xxx} \\
+\tech{mask\_ip\_full()} & \texttt{192.168.1.100} & \texttt{xxx.xxx.xxx.xxx} \\
+\rowcolor{softGray}
+\tech{mask\_username()} & \texttt{admin.smith} & \texttt{a*****.s****} \\
+\tech{mask\_email()} & \texttt{user@example.com} & \texttt{u***@e*****.com} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Row-Level Security}
+
+\textbf{9 RLS policies} restrict data access by role:
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Time-based}: viewers limited to 30 days, analysts to 90 days
+  \item \textbf{Severity-based}: viewers see only High/Critical events
+  \item \textbf{Department-based}: source filtering by \tech{user\_department\_mapping}
+  \item \textbf{Update control}: analysts can only annotate events within their time window
+\end{itemize}
+
+\subsection{Data Governance}
+
+\begin{table}[H]
+\centering
+\caption{Data Classification Framework}
+\begin{tabularx}{\textwidth}{@{}l l X l l@{}}
+\toprule
+\textbf{Level} & \textbf{Label} & \textbf{Examples} & \textbf{Retention} & \textbf{Access} \\
+\midrule
+\rowcolor{softGray}
+L1 & Public & Aggregated threat stats & Indefinite & All roles \\
+L2 & Internal & Anonymised event summaries & 1 year & Analyst+ \\
+\rowcolor{softGray}
+L3 & Confidential & Raw logs, IP addresses & 90 days & Analyst+ \\
+L4 & Restricted & PII, credentials, keys & 30 days & Admin only \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+% ============================================================
+\section{Interactive Dashboard}
+% ============================================================
+
+A \textbf{3-page Streamlit application} with a premium dark-theme glassmorphism UI:
+
+\begin{table}[H]
+\centering
+\caption{Dashboard Pages}
+\begin{tabularx}{\textwidth}{@{}l X@{}}
+\toprule
+\textbf{Page} & \textbf{Key Visualizations} \\
+\midrule
+\rowcolor{softGray}
+\textbf{Home} & 4 KPI metric cards, feature grid, architecture summary \\
+\textbf{Real-Time Monitor} & Live event feed, time-series area chart, severity donut, source bar chart \\
+\rowcolor{softGray}
+\textbf{Threat Analytics} & MITRE ATT\&CK heatmap, threat category pie, treemap, risk distribution \\
+\textbf{Executive Summary} & Security posture gauge, SLA compliance bars, geo-attack map, trend sparklines \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{keybox}[\faPalette\hspace{6pt}Design System]
+\begin{itemize}[leftmargin=*, nosep]
+  \item Dark theme with \textbf{glassmorphism} (frosted-glass cards, gradient text)
+  \item Color palette: \textcolor{accentCyan}{\rule{8pt}{8pt}} \texttt{\#00D4FF} \hspace{4pt}
+    \textcolor{accentBlue}{\rule{8pt}{8pt}} \texttt{\#4A9EFF} \hspace{4pt}
+    \textcolor{accentPurple}{\rule{8pt}{8pt}} \texttt{\#8B5CF6} \hspace{4pt}
+    \textcolor{accentGreen}{\rule{8pt}{8pt}} \texttt{\#00E676} \hspace{4pt}
+    \textcolor{accentRed}{\rule{8pt}{8pt}} \texttt{\#FF4444}
+  \item Responsive grid layouts with hover effects and micro-animations
+  \item Reusable component library (\tech{components.py}): KPI cards, section headers, charts
+\end{itemize}
+\end{keybox}
+
+
+% ============================================================
+\section{Orchestration \& DevOps}
+% ============================================================
+
+\subsection{Docker Compose}
+
+\begin{table}[H]
+\centering
+\caption{Docker Services}
+\begin{tabularx}{\textwidth}{@{}l l l l@{}}
+\toprule
+\textbf{Service} & \textbf{Image} & \textbf{Port} & \textbf{Profile} \\
+\midrule
+\rowcolor{softGray}
+PostgreSQL & \tech{postgres:16-alpine} & 5432 & core \\
+Dashboard & Custom Dockerfile & 8501 & core \\
+\rowcolor{softGray}
+Spark Master & \tech{apache/spark:3.5.4} & 8080, 7077 & \tech{spark} \\
+Spark Worker & \tech{apache/spark:3.5.4} & --- & \tech{spark} \\
+\rowcolor{softGray}
+Zookeeper & \tech{confluentinc/cp-zookeeper:7.6.0} & --- & \tech{kafka} \\
+Kafka & \tech{confluentinc/cp-kafka:7.6.0} & 9092 & \tech{kafka} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{lstlisting}[language=bash, caption={Docker Compose Commands}]
+# Core services (PostgreSQL + Dashboard)
+docker-compose up -d
+
+# Full stack with Spark and Kafka
+docker-compose --profile spark --profile kafka up -d
+
+# Stop everything
+docker-compose --profile spark --profile kafka down
+\end{lstlisting}
+
+\subsection{Apache Airflow DAG}
+
+\begin{itemize}[leftmargin=*]
+  \item \textbf{15-minute schedule} for ETL pipeline execution
+  \item Sensors for file availability + database connectivity
+  \item Task flow: extract $\rightarrow$ transform $\rightarrow$ load $\rightarrow$ refresh MVs $\rightarrow$ health check
+\end{itemize}
+
+
+% ============================================================
+\section{Performance Tuning}
+% ============================================================
+
+\begin{table}[H]
+\centering
+\caption{Optimization Strategies by Component}
+\begin{tabularx}{\textwidth}{@{}l X@{}}
+\toprule
+\textbf{Component} & \textbf{Optimizations} \\
+\midrule
+\rowcolor{softGray}
+PostgreSQL & Connection pooling, WAL tuning, parallel queries, autovacuum for high-ingest tables \\
+Spark & AQE, broadcast joins for dimensions, predicate pushdown, DataFrame caching \\
+\rowcolor{softGray}
+Kafka & Batch sizing (32KB), LZ4 compression, manual offset commits \\
+Dashboard & \tech{@st.cache\_data} (TTL=300s), materialized view queries, Plotly data point limits \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Performance KPI Targets}
+\begin{tabularx}{\textwidth}{@{}l C{3cm} C{3cm}@{}}
+\toprule
+\textbf{Metric} & \textbf{Target} & \textbf{Alert Threshold} \\
+\midrule
+\rowcolor{softGray}
+ETL throughput & $>$ 10K events/sec & $<$ 5K events/sec \\
+Query P95 latency & $<$ 500ms & $>$ 2s \\
+\rowcolor{softGray}
+Dashboard load time & $<$ 3s & $>$ 5s \\
+Kafka consumer lag & $<$ 1,000 msgs & $>$ 10,000 msgs \\
+\rowcolor{softGray}
+Storage growth/day & $<$ 5GB & $>$ 20GB \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+% ============================================================
+\section{Deployment Status}
+% ============================================================
+
+\begin{statusbox}[\faCheckCircle\hspace{6pt}Verified Deployment State (Feb 25, 2026)]
+\begin{tabularx}{\textwidth}{@{}l c X@{}}
+\toprule
+\textbf{Component} & \textbf{Status} & \textbf{Details} \\
+\midrule
+PostgreSQL & \checmark\hspace{3pt}Running & Healthy, all 8 init scripts executed cleanly \\
+Dashboard & \checmark\hspace{3pt}Running & HTTP 200 at \url{http://localhost:8501} \\
+Spark & \pausemark\hspace{3pt}Available & Requires \tech{-{}-profile spark} \\
+Kafka & \pausemark\hspace{3pt}Available & Requires \tech{-{}-profile kafka} \\
+ETL Scripts & \checmark\hspace{3pt}Ready & Standalone Python execution \\
+SQL Scripts & \checmark\hspace{3pt}Loaded & All schemas, indexes, views, security policies applied \\
+\bottomrule
+\end{tabularx}
+\end{statusbox}
+
+
+% ============================================================
+\section{Compliance \& Standards}
+% ============================================================
+
+\begin{table}[H]
+\centering
+\caption{Compliance Framework Mapping}
+\begin{tabularx}{\textwidth}{@{}l l X@{}}
+\toprule
+\textbf{Framework} & \textbf{Requirement} & \textbf{Implementation} \\
+\midrule
+\rowcolor{softGray}
+SOC 2 Type II & Access logging & \tech{rbac\_audit\_log} table + pgAudit \\
+GDPR Art. 5(1)(e) & Data retention & Automatic partition archival \\
+\rowcolor{softGray}
+GDPR Art. 17 & Right to erasure & Username anonymization scripts \\
+PCI DSS 3.4 & Encryption at rest & TDE + column-level encryption \\
+\rowcolor{softGray}
+NIST 800-53 IA-2 & MFA for admin & SSO with MFA enforcement \\
+ISO 27001 A.9.4 & Least privilege & RBAC with RLS policies \\
+\rowcolor{softGray}
+HIPAA \S164.312 & Audit trail & Immutable audit log \\
+MITRE ATT\&CK & Threat mapping & 15 tactics and techniques mapped \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+% ============================================================
+\section{Future Enhancements}
+% ============================================================
+
+\begin{table}[H]
+\centering
+\caption{Enhancement Roadmap}
+\begin{tabularx}{\textwidth}{@{}c l X@{}}
+\toprule
+\textbf{Priority} & \textbf{Enhancement} & \textbf{Impact} \\
+\midrule
+\rowcolor{tagRed}
+\textcolor{accentRed}{\textbf{High}} & Unit test suite (\tech{pytest}) & Code reliability, CI/CD readiness \\
+\rowcolor{tagRed}
+\textcolor{accentRed}{\textbf{High}} & Dashboard authentication & OAuth/LDAP access control for UI \\
+\rowcolor{tagYellow}
+\textcolor{accentOrange}{\textbf{Medium}} & Live Kafka log producer & End-to-end streaming demonstration \\
+\rowcolor{tagYellow}
+\textcolor{accentOrange}{\textbf{Medium}} & ML threat scoring & XGBoost/scikit-learn risk classification \\
+\rowcolor{tagYellow}
+\textcolor{accentOrange}{\textbf{Medium}} & Grafana monitoring & ETL throughput, Kafka lag, query latency \\
+\rowcolor{tagGreen}
+\textcolor{accentGreen!70!black}{\textbf{Low}} & GeoIP enrichment & MaxMind GeoLite2 IP geolocation \\
+\rowcolor{tagGreen}
+\textcolor{accentGreen!70!black}{\textbf{Low}} & STIX/TAXII feeds & External threat intelligence ingestion \\
+\rowcolor{tagGreen}
+\textcolor{accentGreen!70!black}{\textbf{Low}} & SOAR integration & Automated incident response playbooks \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+% ============================================================
+\section{Conclusion}
+% ============================================================
+
+The Cybersecurity Log Monitoring System demonstrates a production-grade architecture for security event monitoring across the full data lifecycle. With \textbf{48 source files} spanning data engineering, big data processing, security, and visualization, the project serves as a comprehensive reference implementation covering:
+
+\begin{multicols}{2}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Data Warehouse Design} --- Star and snowflake schemas with proper normalization
+  \item \textbf{Advanced SQL} --- Recursive CTEs, window functions, partial indexes, materialized views
+  \item \textbf{ETL/ELT Engineering} --- Multi-format parsing, threat classification, deduplication
+  \item \textbf{Big Data Processing} --- Spark batch analytics, structured streaming, MLlib anomaly detection
+  \item \textbf{Security Engineering} --- RBAC, dynamic masking, RLS, governance frameworks
+  \item \textbf{Data Visualization} --- Premium Streamlit dashboard with interactive Plotly charts
+  \item \textbf{DevOps} --- Docker Compose orchestration, Airflow scheduling
+  \item \textbf{Performance Tuning} --- PostgreSQL, Spark, Kafka, and dashboard optimization
+\end{itemize}
+\end{multicols}
+
+\vfill
+\begin{center}
+\small\color{gray}
+\rule{5cm}{0.4pt}\\[6pt]
+\textit{Cybersecurity Log Monitoring System --- Project Report v2.0}\\
+\textit{Generated February 25, 2026}
+\end{center}
+
+\end{document}

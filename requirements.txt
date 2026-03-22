@@ -1,0 +1,35 @@
+# ============================================================
+# Cybersecurity Log Monitoring System — Python Dependencies
+# ============================================================
+
+# -- Core ETL --
+pandas>=2.2.0
+sqlalchemy>=2.0.0
+psycopg2-binary>=2.9.9
+python-dotenv>=1.0.0
+
+# -- Spark --
+pyspark>=3.5.0
+
+# -- Streaming --
+kafka-python>=2.0.2
+confluent-kafka>=2.3.0
+
+# -- Dashboard --
+streamlit>=1.40.0
+plotly>=5.24.0
+streamlit-autorefresh>=1.0.1
+
+# -- Data Generation / Utilities --
+faker>=28.0.0
+numpy>=1.26.0
+
+# -- Airflow (installed separately in Docker) --
+# apache-airflow>=2.8.0
+
+# -- Snowflake Connector (optional) --
+# snowflake-connector-python>=3.6.0
+# snowflake-sqlalchemy>=1.5.0
+
+# -- Testing --
+pytest>=8.0.0

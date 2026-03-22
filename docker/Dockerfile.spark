@@ -1,0 +1,16 @@
+# ── Spark Processing Dockerfile ───────────────────────────────
+FROM apache/spark:3.5.4
+
+USER root
+
+# Install Python deps for PySpark jobs
+RUN pip install --no-cache-dir \
+    pandas numpy sqlalchemy psycopg2-binary python-dotenv
+
+# Copy application code
+COPY spark/ /opt/spark-app/spark/
+COPY etl/ /opt/spark-app/etl/
+
+WORKDIR /opt/spark-app
+
+USER 1001
